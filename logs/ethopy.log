@@ -1,0 +1,50 @@
+2026-03-03 10:50:27 - root - INFO - Logging system initialized: level=INFO, file=logs/ethopy.log (ethopy_logging.py:83)
+2026-03-03 10:50:27 - root - INFO - Connected to eflab@database.eflab.org !! (setup_db.py:256)
+2026-03-03 10:56:45 - root - INFO - Logging system initialized: level=INFO, file=logs/ethopy.log (ethopy_logging.py:83)
+2026-03-03 10:56:45 - root - INFO - Connected to eflab@database.eflab.org !! (setup_db.py:256)
+2026-03-03 11:01:53 - root - INFO - Logging system initialized: level=INFO, file=logs/ethopy.log (ethopy_logging.py:83)
+2026-03-03 11:01:53 - root - INFO - Connected to eflab@database.eflab.org !! (setup_db.py:256)
+2026-04-21 23:27:14 - root - INFO - Logging system initialized: level=INFO, file=logs/ethopy.log (ethopy_logging.py:83)
+2026-04-21 23:27:29 - root - ERROR - Failed to connect to database (setup_db.py:253)
+2026-04-21 23:27:29 - datajoint - ERROR - Uncaught exception (logging.py:23)
+Traceback (most recent call last):
+  File "/Users/anastasiosgratsakis/projects/eflab_project/eflab_base/lib/python3.11/site-packages/pymysql/connections.py", line 661, in connect
+    sock = socket.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.14_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/socket.py", line 863, in create_connection
+    raise exceptions[0]
+  File "/opt/homebrew/Cellar/python@3.11/3.11.14_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/socket.py", line 848, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/anastasiosgratsakis/projects/eflab_project/ethopy_package/src/ethopy/setup_db.py", line 251, in check_db_connection
+    _ = dj.conn()
+        ^^^^^^^^^
+  File "/Users/anastasiosgratsakis/projects/eflab_project/eflab_base/lib/python3.11/site-packages/datajoint/connection.py", line 136, in conn
+    conn.connection = Connection(host, user, password, None, init_fun, use_tls)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasiosgratsakis/projects/eflab_project/eflab_base/lib/python3.11/site-packages/datajoint/connection.py", line 197, in __init__
+    connect_host_hook(self)
+  File "/Users/anastasiosgratsakis/projects/eflab_project/eflab_base/lib/python3.11/site-packages/datajoint/connection.py", line 55, in connect_host_hook
+    connection_obj.connect()
+  File "/Users/anastasiosgratsakis/projects/eflab_project/eflab_base/lib/python3.11/site-packages/datajoint/connection.py", line 227, in connect
+    self._conn = client.connect(
+                 ^^^^^^^^^^^^^^^
+  File "/Users/anastasiosgratsakis/projects/eflab_project/eflab_base/lib/python3.11/site-packages/pymysql/connections.py", line 365, in __init__
+    self.connect()
+  File "/Users/anastasiosgratsakis/projects/eflab_project/eflab_base/lib/python3.11/site-packages/pymysql/connections.py", line 723, in connect
+    raise exc
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on 'database.eflab.org' (timed out)")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/anastasiosgratsakis/projects/eflab_project/eflab_base/bin/ethopy-db-connection", line 7, in <module>
+    sys.exit(check_db_connection())
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasiosgratsakis/projects/eflab_project/ethopy_package/src/ethopy/setup_db.py", line 254, in check_db_connection
+    raise Exception(f"Failed to connect to database {dj.config['database.host']}")
+Exception: Failed to connect to database database.eflab.org

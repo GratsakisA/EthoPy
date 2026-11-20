@@ -1,0 +1,20 @@
+{
+  "SCHEMATA": {
+    "behavior": "lab_behavior",
+    "experiment": "lab_experiments",
+    "interface": "lab_interface",
+    "mice": "lab_mice",
+    "recording": "lab_recordings",
+    "stimulus": "lab_stimuli"
+  },
+  "dj_local_conf": {
+    "database.enable_python_native_blobs": true,
+    "database.host": "database.eflab.org",
+    "database.password": "Hunt4D4t4!",
+    "database.port": 3306,
+    "database.reconnect": true,
+    "database.user": "eflab",
+    "datajoint.loglevel": "WARNING"
+  },
+  "log_level": "INFO"
+}

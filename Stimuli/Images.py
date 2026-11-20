@@ -36,6 +36,11 @@ class Images(Stimulus, dj.Manual):
         self.path = os.path.dirname(os.path.abspath(__file__)) + '/images/'
 
     def prepare(self, curr_cond, stim_period=''):
+        # define background color
+        self.fill_colors = DictStruct({'background': (0, 0, 0)})
+        self.fill_colors.background = self.fill_colors.background
+        self.Presenter.set_background_color(self.fill_colors.background)
+        
         self.frame_idx = 0
         self.curr_cond = curr_cond
         self.clock = pygame.time.Clock()

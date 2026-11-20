@@ -17,13 +17,14 @@ class Movies(Stimulus, dj.Manual):
     static_frame         : smallint                     # static frame presentation
     """
 
-    default_key = dict(movie_duration=10, skip_time=0, static_frame=False)
+    default_key = dict(movie_duration=10, skip_time=0, static_frame=False, background_color=(0, 0, 0))
     required_fields = ['movie_name', 'clip_number', 'movie_duration', 'skip_time', 'static_frame']
     cond_tables = ['Movies']
 
     def setup(self):
         super().setup()
         self.path = os.path.dirname(os.path.abspath(__file__)) + '/movies/'
+        self.set_background_color(0,0,0)
 
     def prepare(self, curr_cond, stim_period=''):
         self.curr_cond = curr_cond
